@@ -9,13 +9,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1,
     },
     {
       url: `${baseUrl}/support`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.9,
     },
@@ -23,8 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Dynamic production pages
   const productionPages: MetadataRoute.Sitemap = productions.map((production) => ({
-    url: `${baseUrl}/show/${production.id}`,
-    lastModified: new Date(),
+    url: production.id === "jackpot-twins" ? `${baseUrl}/jackpot-twins` : `${baseUrl}/show/${production.id}`,
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }));

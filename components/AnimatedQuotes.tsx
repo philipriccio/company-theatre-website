@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
@@ -158,6 +158,10 @@ const AnimatedLetter = ({ letter, index, totalLetters, isScattered }: LetterProp
 
 export default function AnimatedQuotes() {
   const [currentQuoteIndex, setCurrentQuoteIndex] = useState(0);
+  const [paused, setPaused] = useState(true);
+  const loadedSlides = useRef(new Set<number>());
+  const [reducedMotion, setReducedMotion] = useState(true);
+  useEffect(()=>{const media=window.matchMedia("(prefers-reduced-motion: reduce)");const update=()=>setReducedMotion(media.matches);update();media.addEventListener("change",update);return()=>media.removeEventListener("change",update);},[]);
   const [phase, setPhase] = useState<"scattered" | "forming" | "displaying" | "exiting">("scattered");
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
 
@@ -167,15 +171,17 @@ export default function AnimatedQuotes() {
     setCurrentQuoteIndex((prev) => (prev + 1) % quotes.length);
   }, []);
 
-  // Slideshow effect - rotate every 3.5 seconds for more energy
+  // User-started slideshow: advance every eight seconds only after the next frame decodes.
   useEffect(() => {
+    if(paused || reducedMotion)return;
     const slideInterval = setInterval(() => {
-      setCurrentSlideIndex((prev) => (prev + 1) % slideshowImages.length);
-    }, 3500);
+      setCurrentSlideIndex((prev) => loadedSlides.current.has((prev + 1) % slideshowImages.length) ? (prev + 1) % slideshowImages.length : prev);
+    }, 8000);
     return () => clearInterval(slideInterval);
-  }, []);
+  }, [paused,reducedMotion]);
 
   useEffect(() => {
+    if(paused || reducedMotion)return;
     let timeout: NodeJS.Timeout;
 
     switch (phase) {
@@ -210,13 +216,14 @@ export default function AnimatedQuotes() {
     }
 
     return () => clearTimeout(timeout);
-  }, [phase, nextQuote]);
+  }, [phase, nextQuote, paused, reducedMotion]);
 
   return (
-    <div className="relative min-h-[70vh] md:min-h-screen flex flex-col items-center justify-center overflow-hidden">
+    <div className={`relative min-h-[70vh] md:min-h-screen flex flex-col items-center justify-center overflow-hidden ${paused || reducedMotion ? "slideshow-paused" : ""}`}>
+      {!reducedMotion && <button className="slideshow-control" aria-pressed={paused} onClick={()=>setPaused(!paused)}>{paused ? "Play slideshow" : "Pause slideshow"}</button>}
       {/* Background Slideshow */}
       <div className="absolute inset-0 z-0">
-        {slideshowImages.map((image, index) => (
+        {slideshowImages.map((image, index) => (index === currentSlideIndex || (!paused && !reducedMotion && index === (currentSlideIndex + 1) % slideshowImages.length)) ? (
           <div
             key={index}
             className="absolute inset-0 transition-opacity duration-1000"
@@ -224,16 +231,17 @@ export default function AnimatedQuotes() {
           >
             <Image
               src={image.src}
+              onLoad={event=>{const image=event.currentTarget;void image.decode().then(()=>loadedSlides.current.add(index)).catch(()=>{ /* Keep the current decoded slide on decode failure. */ });}}
               alt={image.alt}
               fill
               className="object-cover animate-zoom object-top md:object-center"
-              priority={index < 2}
+              priority={index === 0}
               placeholder={image.blur ? "blur" : "empty"}
               blurDataURL={image.blur}
               sizes="100vw"
             />
           </div>
-        ))}
+        ) : null)}
         {/* Dark overlay for text readability */}
         <div className="absolute inset-0 bg-black/60" />
       </div>
@@ -281,7 +289,7 @@ export default function AnimatedQuotes() {
                             letter={letter}
                             index={idx}
                             totalLetters={totalLetters}
-                            isScattered={phase === "scattered" || phase === "exiting"}
+                            isScattered={!reducedMotion && !paused && (phase === "scattered" || phase === "exiting")}
                           />
                         );
                       })}

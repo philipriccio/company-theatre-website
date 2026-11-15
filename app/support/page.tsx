@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function SupportPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main id="main-content" tabIndex={-1} className="min-h-screen bg-white">
       <Navigation />
 
       <header className="bg-black px-6 pb-16 pt-32 text-white md:pb-24 md:pt-40">

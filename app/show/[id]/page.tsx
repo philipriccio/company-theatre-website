@@ -75,7 +75,7 @@ export default async function ShowPage({ params }: ShowPageProps) {
   const hasImages = production.images && production.images.length > 0;
 
   return (
-    <main className="min-h-screen bg-white">
+    <main id="main-content" tabIndex={-1} className="min-h-screen bg-white">
       <ProductionSchema production={production} />
       <Navigation />
 
@@ -89,7 +89,7 @@ export default async function ShowPage({ params }: ShowPageProps) {
             </span>
             <Link 
               href="/#productions" 
-              className="text-white/80 text-sm hover:text-white flex items-center gap-2"
+              className="text-white text-sm hover:text-white flex items-center gap-2"
             >
               <ArrowLeft size={16} />
               Back to Productions

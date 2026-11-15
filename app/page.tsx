@@ -20,7 +20,8 @@ export default async function Home({
   const revealed = forceReveal || new Date() >= REVEAL_DATE;
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
+      <h1 className="sr-only">The Company Theatre — Independent Theatre in Toronto</h1>
       <HomePageSchema />
       <ClientScripts />
       <Navigation />
@@ -67,7 +68,7 @@ export default async function Home({
             <div>
               <span className="body-sm text-gray-600 mb-2 block">Archive</span>
               <h2 className="heading-lg">Past Productions</h2>
-              <p className="body-sm text-gray-500 mt-2">{productions.length} productions from 2005–2023</p>
+              <p className="body-sm text-gray-600 mt-2">{productions.length} productions from 2005–2023</p>
             </div>
           </div>
 
@@ -94,7 +95,7 @@ export default async function Home({
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 </div>
                 <div className="p-6">
-                  <span className="body-sm text-gray-500 mb-2 block">{production.dates || production.year}</span>
+                  <span className="body-sm text-gray-600 mb-2 block">{production.dates || production.year}</span>
                   <h3 className="heading-md text-xl group-hover:text-accent transition-colors mb-2">
                     {production.title}
                   </h3>
@@ -102,8 +103,8 @@ export default async function Home({
                     {production.synopsis}
                   </p>
                   <div className="flex gap-3 mt-4">
-                    <span className="btn-secondary text-xs py-2 px-4">More Information</span>
-                    <span className="btn-primary text-xs py-2 px-4 opacity-50 cursor-not-allowed">Closed</span>
+                    <span className="btn-secondary text-xs py-2 px-4">Explore {production.title}</span>
+                    <span className="btn-secondary text-xs py-2 px-4">Closed</span>
                   </div>
                 </div>
               </Link>

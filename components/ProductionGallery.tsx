@@ -174,7 +174,7 @@ export default function ProductionGallery({ images, title, photographer }: Produ
               {/* Right side: View All Button */}
               <button
                 onClick={() => openLightbox(0)}
-                className="pointer-events-auto inline-flex items-center gap-2 px-5 py-2.5 md:px-6 md:py-3 bg-[#ff3b1d] text-white font-semibold text-sm uppercase tracking-wide hover:bg-[#e63518] transition-colors duration-200 shadow-lg"
+                className="pointer-events-auto inline-flex items-center gap-2 px-5 py-2.5 md:px-6 md:py-3 bg-[#c32b16] text-white font-semibold text-sm uppercase tracking-wide hover:bg-[#e63518] transition-colors duration-200 shadow-lg"
               >
                 View all {images.length} images
               </button>

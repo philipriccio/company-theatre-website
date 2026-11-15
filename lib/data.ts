@@ -1,3 +1,4 @@
+import { productionDates } from "./production-dates";
 // Production data from scraped manifest
 
 export const theatreInfo = {
@@ -609,8 +610,6 @@ export const productions: Production[] = [
     images: [
       "/images/show-festen-001.jpg",
       "/images/show-festen-002.jpg",
-      "/images/galleries/festen/festen-01.jpg",
-      "/images/galleries/festen/festen-02.jpg"
     ],
     reviews: [
       { quote: "An absolutely shattering experience... The ensemble acting under director Jason Byrne is so truthful, so vivid, it is simply breathtaking", source: "Eye Weekly" },
@@ -684,7 +683,7 @@ export const currentProduction: Production = {
   title: "Jackpot Twins",
   playwright: "Philip Riccio",
   director: "Philip Riccio",
-  dates: "March 9 – March 28, 2027",
+  dates: productionDates.label,
   venue: "CAA Theatre — 651 Yonge St",
   synopsis: "A sharp-witted, irreverent new comedy about the heavy price of getting everything you ever wanted. Canadian theatre legends Seana McKenna and Nora McLellan lead an all-star cast in this world premiere co-production with Mirvish Productions.",
   cast: [

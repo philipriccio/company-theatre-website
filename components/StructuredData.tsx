@@ -1,4 +1,4 @@
-import { currentProduction, theatreInfo } from '@/lib/data';
+import { theatreInfo } from '@/lib/data';
 
 const baseUrl = 'https://companytheatre.ca';
 
@@ -6,6 +6,7 @@ export function OrganizationSchema() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'TheaterGroup',
+    '@id': 'https://companytheatre.ca/#organization',
     name: theatreInfo.name,
     description: theatreInfo.about.whoWeAre,
     foundingDate: theatreInfo.founded.toString(),
@@ -43,48 +44,7 @@ export function OrganizationSchema() {
   );
 }
 
-export function HomePageSchema() {
-  const upcomingProductionSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'TheaterEvent',
-    name: currentProduction.title,
-    description: currentProduction.synopsis,
-    eventStatus: 'https://schema.org/EventScheduled',
-    startDate: '2027-03-12',
-    endDate: '2027-04-18',
-    location: {
-      '@type': 'PerformingArtsTheater',
-      name: currentProduction.venue,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Toronto',
-        addressRegion: 'ON',
-        addressCountry: 'CA',
-      },
-    },
-    organizer: {
-      '@type': 'TheaterGroup',
-      name: theatreInfo.name,
-      url: baseUrl,
-    },
-    workPerformed: {
-      '@type': 'CreativeWork',
-      name: currentProduction.title,
-      author: {
-        '@type': 'Person',
-        name: currentProduction.playwright,
-      },
-    },
-    url: `${baseUrl}/show/${currentProduction.id}`,
-  };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(upcomingProductionSchema) }}
-    />
-  );
-}
+export { default as HomePageSchema } from "./JackpotProductionData";
 
 interface ProductionSchemaProps {
   production: {
@@ -105,12 +65,13 @@ export function ProductionSchema({ production }: ProductionSchemaProps) {
 
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'TheaterEvent',
+    '@type': 'CreativeWork',
     name: production.title,
+    temporalCoverage: production.dates,
     description: production.synopsis,
     url: `${baseUrl}/show/${productionSlug}`,
     image: production.images[0] ? `${baseUrl}${production.images[0]}` : undefined,
-    location: {
+    locationCreated: {
       '@type': 'PerformingArtsTheater',
       name: production.venue,
       address: {
@@ -120,24 +81,15 @@ export function ProductionSchema({ production }: ProductionSchemaProps) {
         addressCountry: 'CA',
       },
     },
-    organizer: {
+    producer: {
       '@type': 'TheaterGroup',
       name: 'The Company Theatre',
       url: baseUrl,
     },
-    performer: production.cast.map((member) => ({
-      '@type': 'Person',
-      name: member.actor,
-    })),
-    director: production.director
-      ? {
-          '@type': 'Person',
-          name: production.director,
-        }
-      : undefined,
-    workPerformed: {
+    about: {
       '@type': 'Play',
       name: production.title,
+    temporalCoverage: production.dates,
       author: {
         '@type': 'Person',
         name: production.playwright,

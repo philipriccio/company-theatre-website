@@ -1,3 +1,5 @@
+import { productionDates } from "@/lib/production-dates";
+import JackpotProductionData from "@/components/JackpotProductionData";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,19 +10,20 @@ import CastCreativesTabs from "@/components/CastCreativesTabs";
 import { CastMember, CrewMember } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Jackpot Twins | The Company Theatre",
+  title: "Jackpot Twins — March 9–28, 2027",
   description:
     "World premiere of Jackpot Twins, a new comedy by Philip Riccio. Starring Seana McKenna, Nora McLellan, Tony Nappo, Colin A Doyle, Caroline Toal. March 9–28, 2027 at CAA Theatre, Toronto. Single tickets now on sale.",
   openGraph: {
+    url:"https://companytheatre.ca/jackpot-twins",
     title: "Jackpot Twins | The Company Theatre",
     description:
       "World premiere of Jackpot Twins, a new comedy by Philip Riccio. Starring Seana McKenna, Nora McLellan, Tony Nappo, Colin A Doyle, Caroline Toal. March 9–28, 2027 at CAA Theatre, Toronto. Single tickets now on sale.",
     type: "article",
     images: [
       {
-        url: "https://companytheatre.ca/images/jackpot-twins/title-card.png",
-        width: 1536,
-        height: 1024,
+        url: "https://companytheatre.ca/images/jackpot-twins/search-social-1200x630.jpg",
+        width: 1200,
+        height: 630,
         alt: "Jackpot Twins — A New Comedy by Philip Riccio",
       },
     ],
@@ -30,7 +33,7 @@ export const metadata: Metadata = {
     title: "Jackpot Twins | The Company Theatre",
     description:
       "World premiere of Jackpot Twins, a new comedy by Philip Riccio. March 9–28, 2027 at CAA Theatre, Toronto. Single tickets now on sale.",
-    images: ["https://companytheatre.ca/images/jackpot-twins/title-card.png"],
+    images: ["https://companytheatre.ca/images/jackpot-twins/search-social-1200x630.jpg"],
   },
   alternates: {
     canonical: "https://companytheatre.ca/jackpot-twins",
@@ -69,7 +72,9 @@ const crew: CrewMember[] = [
 
 export default function JackpotTwinsPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main id="main-content" tabIndex={-1} className="min-h-screen bg-white">
+      <JackpotProductionData/>
+      <h1 className="sr-only">Jackpot Twins — March 9–28, 2027 at CAA Theatre, Toronto</h1>
       <Navigation />
 
       {/* Hero Banner */}
@@ -82,7 +87,7 @@ export default function JackpotTwinsPage() {
             </span>
             <Link
               href="/#productions"
-              className="text-white/80 text-sm hover:text-white flex items-center gap-2"
+              className="text-white text-sm hover:text-white flex items-center gap-2"
             >
               <ArrowLeft size={16} />
               Back to Productions
@@ -97,6 +102,7 @@ export default function JackpotTwinsPage() {
             alt="Jackpot Twins — A New Comedy by Philip Riccio"
             width={1536}
             height={1024}
+            sizes="100vw"
             className="w-full h-auto"
             priority
           />
@@ -167,7 +173,7 @@ export default function JackpotTwinsPage() {
                     <Calendar size={18} className="text-gray-400 mt-0.5 shrink-0" />
                     <div>
                       <p className="text-sm text-gray-500 uppercase tracking-wide">Dates</p>
-                      <p className="font-medium">March 9 – 28, 2027</p>
+                      <p className="font-medium">{productionDates.label}</p>
                     </div>
                   </div>
 

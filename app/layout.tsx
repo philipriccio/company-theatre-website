@@ -16,7 +16,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${theatreInfo.name} | ${theatreInfo.tagline}`,
+    default: "The Company Theatre — Independent Theatre in Toronto",
     template: `%s | ${theatreInfo.name}`,
   },
   description: "Toronto's award-winning theatre company. Twenty years of fearless productions featuring Canada's finest actors. Dora Award winners for Jerusalem, John, and more.",
@@ -42,10 +42,10 @@ export const metadata: Metadata = {
     siteName: theatreInfo.name,
     images: [
       {
-        url: "/images/jackpot-twins/title-card.png",
-        width: 1536,
-        height: 1024,
-        alt: "Jackpot Twins — A New Comedy by Philip Riccio. Coming Spring 2027.",
+        url: "/images/jackpot-twins/search-social-1200x630.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Jackpot Twins — March 9–28, 2027 at CAA Theatre, Toronto.",
       },
     ],
     locale: "en_CA",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     description: "Twenty years of fearless theatre. World-class actors. Stories that stay with you.",
     site: "@companytheatre",
     creator: "@companytheatre",
-    images: ["/images/jackpot-twins/title-card.png"],
+    images: ["/images/jackpot-twins/search-social-1200x630.jpg"],
   },
   robots: {
     index: true,
@@ -101,6 +101,7 @@ export default function RootLayout({
         <OrganizationSchema />
       </head>
       <body>
+        <a className="skip-link" href="#main-content">Skip to main content</a>
         {children}
         <ClientScripts />
         <GoogleAnalytics />

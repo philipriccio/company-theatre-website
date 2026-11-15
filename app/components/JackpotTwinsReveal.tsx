@@ -59,7 +59,6 @@ export function JackpotTwinsHomepageAnnouncement() {
           alt="Jackpot Twins — A New Comedy by Philip Riccio"
           width={1536}
           height={1024}
-          priority
           sizes="100vw"
           className="w-full h-auto"
         />
@@ -72,10 +71,10 @@ export function JackpotTwinsHomepageAnnouncement() {
           Tickets Now On Sale
         </p>
         <p className="w-full text-center text-base text-white/85 md:text-lg">March 9–28, 2027 · CAA Theatre, Toronto</p>
-        <Link href="https://www.mirvish.com/shows/jackpot-twins" target="_blank" rel="noreferrer" data-ticket-placement="homepage_tickets" className="inline-flex items-center justify-center bg-[#E8272A] hover:bg-[#cc2224] text-white text-sm md:text-base font-bold uppercase tracking-[0.1em] px-8 py-3 md:px-10 md:py-3.5 transition-colors">Buy Tickets</Link>
+        <Link href="https://www.mirvish.com/shows/jackpot-twins" target="_blank" rel="noreferrer" data-ticket-placement="homepage_tickets" className="inline-flex items-center justify-center bg-[#b91f22] hover:bg-[#cc2224] text-white text-sm md:text-base font-bold uppercase tracking-[0.1em] px-8 py-3 md:px-10 md:py-3.5 transition-colors">Buy Tickets</Link>
         <Link
           href="/jackpot-twins"
-          className="inline-flex items-center justify-center bg-[#E8272A] hover:bg-[#cc2224] text-white text-sm md:text-base font-bold uppercase tracking-[0.1em] px-8 py-3 md:px-10 md:py-3.5 transition-colors"
+          className="inline-flex items-center justify-center bg-[#b91f22] hover:bg-[#cc2224] text-white text-sm md:text-base font-bold uppercase tracking-[0.1em] px-8 py-3 md:px-10 md:py-3.5 transition-colors"
         >
           More Info
         </Link>

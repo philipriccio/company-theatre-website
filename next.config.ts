@@ -15,15 +15,15 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
   },
-  images: { 
-    unoptimized: true 
+  images: {
+    formats: ["image/avif", "image/webp"]
   },
   async redirects() {
-    return retiredJackpotTwinsPosters.map((filename) => ({
+    return [{source:"/show/jackpot-twins",destination:"/jackpot-twins",permanent:true}, ...retiredJackpotTwinsPosters.map((filename) => ({
       source: `/images/jackpot-twins/${filename}`,
       destination: "/images/jackpot-twins/title-card.png",
       permanent: true,
-    }));
+    }))];
   },
 };
 
