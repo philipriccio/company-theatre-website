@@ -158,7 +158,6 @@ const AnimatedLetter = ({ letter, index, totalLetters, isScattered }: LetterProp
 
 export default function AnimatedQuotes() {
   const [currentQuoteIndex, setCurrentQuoteIndex] = useState(0);
-  const [paused, setPaused] = useState(true);
   const loadedSlides = useRef(new Set<number>());
   const [reducedMotion, setReducedMotion] = useState(true);
   useEffect(()=>{const media=window.matchMedia("(prefers-reduced-motion: reduce)");const update=()=>setReducedMotion(media.matches);update();media.addEventListener("change",update);return()=>media.removeEventListener("change",update);},[]);
@@ -171,17 +170,17 @@ export default function AnimatedQuotes() {
     setCurrentQuoteIndex((prev) => (prev + 1) % quotes.length);
   }, []);
 
-  // User-started slideshow: advance every eight seconds only after the next frame decodes.
+  // Automatic slideshow: advance every eight seconds only after the next frame decodes.
   useEffect(() => {
-    if(paused || reducedMotion)return;
+    if(reducedMotion)return;
     const slideInterval = setInterval(() => {
       setCurrentSlideIndex((prev) => loadedSlides.current.has((prev + 1) % slideshowImages.length) ? (prev + 1) % slideshowImages.length : prev);
     }, 8000);
     return () => clearInterval(slideInterval);
-  }, [paused,reducedMotion]);
+  }, [reducedMotion]);
 
   useEffect(() => {
-    if(paused || reducedMotion)return;
+    if(reducedMotion)return;
     let timeout: NodeJS.Timeout;
 
     switch (phase) {
@@ -216,14 +215,13 @@ export default function AnimatedQuotes() {
     }
 
     return () => clearTimeout(timeout);
-  }, [phase, nextQuote, paused, reducedMotion]);
+  }, [phase, nextQuote, reducedMotion]);
 
   return (
-    <div className={`relative min-h-[70vh] md:min-h-screen flex flex-col items-center justify-center overflow-hidden ${paused || reducedMotion ? "slideshow-paused" : ""}`}>
-      {!reducedMotion && <button className="slideshow-control" aria-pressed={paused} onClick={()=>setPaused(!paused)}>{paused ? "Play slideshow" : "Pause slideshow"}</button>}
+    <div className={`relative min-h-[70vh] md:min-h-screen flex flex-col items-center justify-center overflow-hidden ${reducedMotion ? "slideshow-paused" : ""}`}>
       {/* Background Slideshow */}
       <div className="absolute inset-0 z-0">
-        {slideshowImages.map((image, index) => (index === currentSlideIndex || (!paused && !reducedMotion && index === (currentSlideIndex + 1) % slideshowImages.length)) ? (
+        {slideshowImages.map((image, index) => (index === currentSlideIndex || (!reducedMotion && index === (currentSlideIndex + 1) % slideshowImages.length)) ? (
           <div
             key={index}
             className="absolute inset-0 transition-opacity duration-1000"
@@ -289,7 +287,7 @@ export default function AnimatedQuotes() {
                             letter={letter}
                             index={idx}
                             totalLetters={totalLetters}
-                            isScattered={!reducedMotion && !paused && (phase === "scattered" || phase === "exiting")}
+                            isScattered={!reducedMotion && (phase === "scattered" || phase === "exiting")}
                           />
                         );
                       })}
