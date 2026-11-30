@@ -16,7 +16,11 @@ const nextConfig: NextConfig = {
     root: process.cwd(),
   },
   images: {
-    formats: ["image/avif", "image/webp"]
+    // WebP avoids the higher cold-encoding cost of AVIF for gallery photos.
+    formats: ["image/webp"]
+  },
+  async headers() {
+    return [{ source: "/images/hero/:asset*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
   },
   async redirects() {
     return [{source:"/show/jackpot-twins",destination:"/jackpot-twins",permanent:true}, ...retiredJackpotTwinsPosters.map((filename) => ({

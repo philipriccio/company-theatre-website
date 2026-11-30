@@ -2,7 +2,9 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
+import heroImages from "@/lib/hero-images.json";
+
+const heroAsset = (src: string) => heroImages[src as keyof typeof heroImages];
 
 interface Quote {
   lines: string[];  // Pre-broken into logical lines for clean wrapping
@@ -159,6 +161,14 @@ const AnimatedLetter = ({ letter, index, totalLetters, isScattered }: LetterProp
 export default function AnimatedQuotes() {
   const [currentQuoteIndex, setCurrentQuoteIndex] = useState(0);
   const loadedSlides = useRef(new Set<number>());
+  const [firstPhotoDecoded, setFirstPhotoDecoded] = useState(false);
+  const markPhotoDecoded = useCallback((index: number, photo: HTMLImageElement) => {
+    if (loadedSlides.current.has(index)) return;
+    void photo.decode().then(() => {
+      loadedSlides.current.add(index);
+      if (index === 0) setFirstPhotoDecoded(true);
+    }).catch(() => { /* Keep the current decoded slide on decode failure. */ });
+  }, []);
   const [reducedMotion, setReducedMotion] = useState(true);
   useEffect(()=>{const media=window.matchMedia("(prefers-reduced-motion: reduce)");const update=()=>setReducedMotion(media.matches);update();media.addEventListener("change",update);return()=>media.removeEventListener("change",update);},[]);
   const [phase, setPhase] = useState<"scattered" | "forming" | "displaying" | "exiting">("scattered");
@@ -221,22 +231,27 @@ export default function AnimatedQuotes() {
     <div className={`relative min-h-[70vh] md:min-h-screen flex flex-col items-center justify-center overflow-hidden ${reducedMotion ? "slideshow-paused" : ""}`}>
       {/* Background Slideshow */}
       <div className="absolute inset-0 z-0">
-        {slideshowImages.map((image, index) => (index === currentSlideIndex || (!reducedMotion && index === (currentSlideIndex + 1) % slideshowImages.length)) ? (
+        {slideshowImages.map((image, index) => (index === currentSlideIndex || (!reducedMotion && firstPhotoDecoded && index === (currentSlideIndex + 1) % slideshowImages.length)) ? (
           <div
             key={index}
             className="absolute inset-0 transition-opacity duration-1000"
             style={{ opacity: index === currentSlideIndex ? 1 : 0 }}
           >
-            <Image
-              src={image.src}
-              onLoad={event=>{const image=event.currentTarget;void image.decode().then(()=>loadedSlides.current.add(index)).catch(()=>{ /* Keep the current decoded slide on decode failure. */ });}}
-              alt={image.alt}
-              fill
-              className="object-cover animate-zoom object-top md:object-center"
-              priority={index === 0}
-              placeholder={image.blur ? "blur" : "empty"}
-              blurDataURL={image.blur}
+            {/* Deploy-time responsive WebP avoids first-visitor image encoding. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={heroAsset(image.src).variants.at(-1)!.src}
+              srcSet={heroAsset(image.src).variants.map(v => `${v.src} ${v.width}w`).join(", ")}
               sizes="100vw"
+              width={heroAsset(image.src).width}
+              height={heroAsset(image.src).height}
+              ref={photo => { if (photo?.complete && photo.naturalWidth > 0) markPhotoDecoded(index, photo); }}
+              onLoad={event => markPhotoDecoded(index, event.currentTarget)}
+              alt={image.alt}
+              className="absolute inset-0 w-full h-full object-cover animate-zoom object-top md:object-center"
+              loading="eager"
+              fetchPriority={index === 0 ? "high" : "low"}
+              decoding="async"
             />
           </div>
         ) : null)}

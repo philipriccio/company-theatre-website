@@ -1,0 +1,560 @@
+{
+  "/images/show-jerusalem-038.jpg": {
+    "width": 1000,
+    "height": 450,
+    "variants": [
+      {
+        "src": "/images/hero/show-jerusalem-038-640-a75fb966dba9639d.webp",
+        "width": 640,
+        "bytes": 28828
+      },
+      {
+        "src": "/images/hero/show-jerusalem-038-960-2965128b9ea87841.webp",
+        "width": 960,
+        "bytes": 51820
+      },
+      {
+        "src": "/images/hero/show-jerusalem-038-1000-64056d588b856446.webp",
+        "width": 1000,
+        "bytes": 58782
+      }
+    ]
+  },
+  "/images/show-tiktbt-003.jpg": {
+    "width": 1600,
+    "height": 1064,
+    "variants": [
+      {
+        "src": "/images/hero/show-tiktbt-003-640-c91236ddba3cfed2.webp",
+        "width": 640,
+        "bytes": 47702
+      },
+      {
+        "src": "/images/hero/show-tiktbt-003-960-abcfbce4e6c32f16.webp",
+        "width": 960,
+        "bytes": 87852
+      },
+      {
+        "src": "/images/hero/show-tiktbt-003-1440-572607975af2906d.webp",
+        "width": 1440,
+        "bytes": 166816
+      },
+      {
+        "src": "/images/hero/show-tiktbt-003-1600-dd5b975d748f7e72.webp",
+        "width": 1600,
+        "bytes": 210124
+      }
+    ]
+  },
+  "/images/show-john-002.jpg": {
+    "width": 1600,
+    "height": 1068,
+    "variants": [
+      {
+        "src": "/images/hero/show-john-002-640-2ad0f8709f41a6ec.webp",
+        "width": 640,
+        "bytes": 62992
+      },
+      {
+        "src": "/images/hero/show-john-002-960-d67951f5ce54e7a5.webp",
+        "width": 960,
+        "bytes": 119188
+      },
+      {
+        "src": "/images/hero/show-john-002-1440-1b9fd89c721a3bea.webp",
+        "width": 1440,
+        "bytes": 218048
+      },
+      {
+        "src": "/images/hero/show-john-002-1600-5d801c3d78d58235.webp",
+        "width": 1600,
+        "bytes": 266256
+      }
+    ]
+  },
+  "/images/show-jerusalem-039.jpg": {
+    "width": 1600,
+    "height": 1068,
+    "variants": [
+      {
+        "src": "/images/hero/show-jerusalem-039-640-ab1fc32a748bc9e0.webp",
+        "width": 640,
+        "bytes": 50396
+      },
+      {
+        "src": "/images/hero/show-jerusalem-039-960-7710747a06dae4e2.webp",
+        "width": 960,
+        "bytes": 88366
+      },
+      {
+        "src": "/images/hero/show-jerusalem-039-1440-d948c953a1667987.webp",
+        "width": 1440,
+        "bytes": 154066
+      },
+      {
+        "src": "/images/hero/show-jerusalem-039-1600-9cec1592e7f6b32f.webp",
+        "width": 1600,
+        "bytes": 181670
+      }
+    ]
+  },
+  "/images/show-belleville-007.jpg": {
+    "width": 1000,
+    "height": 667,
+    "variants": [
+      {
+        "src": "/images/hero/show-belleville-007-640-0bbc31c2de404c64.webp",
+        "width": 640,
+        "bytes": 23962
+      },
+      {
+        "src": "/images/hero/show-belleville-007-960-26cd961adb4b55e2.webp",
+        "width": 960,
+        "bytes": 41726
+      },
+      {
+        "src": "/images/hero/show-belleville-007-1000-bd2dc91cc9434bdc.webp",
+        "width": 1000,
+        "bytes": 43100
+      }
+    ]
+  },
+  "/images/show-tiktbt-017.jpg": {
+    "width": 1600,
+    "height": 1064,
+    "variants": [
+      {
+        "src": "/images/hero/show-tiktbt-017-640-5f15d45c36106f74.webp",
+        "width": 640,
+        "bytes": 27476
+      },
+      {
+        "src": "/images/hero/show-tiktbt-017-960-f8bfc248f330fea0.webp",
+        "width": 960,
+        "bytes": 52204
+      },
+      {
+        "src": "/images/hero/show-tiktbt-017-1440-ca10338bcd2ae2bf.webp",
+        "width": 1440,
+        "bytes": 98458
+      },
+      {
+        "src": "/images/hero/show-tiktbt-017-1600-f4ec9346f28ae030.webp",
+        "width": 1600,
+        "bytes": 122300
+      }
+    ]
+  },
+  "/images/show-through-the-leaves-003.jpg": {
+    "width": 900,
+    "height": 600,
+    "variants": [
+      {
+        "src": "/images/hero/show-through-the-leaves-003-640-4f71df27dea4f87a.webp",
+        "width": 640,
+        "bytes": 37368
+      },
+      {
+        "src": "/images/hero/show-through-the-leaves-003-900-83a065881404595a.webp",
+        "width": 900,
+        "bytes": 63944
+      }
+    ]
+  },
+  "/images/show-john-001.jpg": {
+    "width": 1600,
+    "height": 1068,
+    "variants": [
+      {
+        "src": "/images/hero/show-john-001-640-d17e0b001c75166c.webp",
+        "width": 640,
+        "bytes": 51290
+      },
+      {
+        "src": "/images/hero/show-john-001-960-6cece0645d17e8e4.webp",
+        "width": 960,
+        "bytes": 94288
+      },
+      {
+        "src": "/images/hero/show-john-001-1440-a6ec2179cff88177.webp",
+        "width": 1440,
+        "bytes": 163610
+      },
+      {
+        "src": "/images/hero/show-john-001-1600-0fe16a84713b429f.webp",
+        "width": 1600,
+        "bytes": 192100
+      }
+    ]
+  },
+  "/images/show-tiktbt-002.jpg": {
+    "width": 1600,
+    "height": 1064,
+    "variants": [
+      {
+        "src": "/images/hero/show-tiktbt-002-640-587b62a6893a8c8c.webp",
+        "width": 640,
+        "bytes": 26384
+      },
+      {
+        "src": "/images/hero/show-tiktbt-002-960-91372a5dfec9f6cc.webp",
+        "width": 960,
+        "bytes": 54870
+      },
+      {
+        "src": "/images/hero/show-tiktbt-002-1440-a573331dbaf39dc2.webp",
+        "width": 1440,
+        "bytes": 119520
+      },
+      {
+        "src": "/images/hero/show-tiktbt-002-1600-8d0b97a0ccbe7c1b.webp",
+        "width": 1600,
+        "bytes": 153650
+      }
+    ]
+  },
+  "/images/show-domesticated-001.jpg": {
+    "width": 1000,
+    "height": 667,
+    "variants": [
+      {
+        "src": "/images/hero/show-domesticated-001-640-418f26ccf12d9a25.webp",
+        "width": 640,
+        "bytes": 15330
+      },
+      {
+        "src": "/images/hero/show-domesticated-001-960-18852d9a0554db07.webp",
+        "width": 960,
+        "bytes": 26480
+      },
+      {
+        "src": "/images/hero/show-domesticated-001-1000-590035dd87a545e5.webp",
+        "width": 1000,
+        "bytes": 29808
+      }
+    ]
+  },
+  "/images/show-whistle-007.jpg": {
+    "width": 1600,
+    "height": 1070,
+    "variants": [
+      {
+        "src": "/images/hero/show-whistle-007-640-bdfadf24d53dd442.webp",
+        "width": 640,
+        "bytes": 21016
+      },
+      {
+        "src": "/images/hero/show-whistle-007-960-99348b2543dbd353.webp",
+        "width": 960,
+        "bytes": 41114
+      },
+      {
+        "src": "/images/hero/show-whistle-007-1440-a86b8cf56f7bfcfc.webp",
+        "width": 1440,
+        "bytes": 80180
+      },
+      {
+        "src": "/images/hero/show-whistle-007-1600-ff33208d374c9a14.webp",
+        "width": 1600,
+        "bytes": 102068
+      }
+    ]
+  },
+  "/images/show-seagull-001.jpg": {
+    "width": 1600,
+    "height": 1031,
+    "variants": [
+      {
+        "src": "/images/hero/show-seagull-001-640-c8dd4a78ceeb5bac.webp",
+        "width": 640,
+        "bytes": 39416
+      },
+      {
+        "src": "/images/hero/show-seagull-001-960-212458c98bbdc480.webp",
+        "width": 960,
+        "bytes": 72432
+      },
+      {
+        "src": "/images/hero/show-seagull-001-1440-516d036f31f09810.webp",
+        "width": 1440,
+        "bytes": 133078
+      },
+      {
+        "src": "/images/hero/show-seagull-001-1600-c867b5dcc2eaaac2.webp",
+        "width": 1600,
+        "bytes": 170724
+      }
+    ]
+  },
+  "/images/show-jerusalem-032.jpg": {
+    "width": 1600,
+    "height": 1068,
+    "variants": [
+      {
+        "src": "/images/hero/show-jerusalem-032-640-faf0801e2d901d29.webp",
+        "width": 640,
+        "bytes": 45660
+      },
+      {
+        "src": "/images/hero/show-jerusalem-032-960-93915d3cb6741294.webp",
+        "width": 960,
+        "bytes": 87418
+      },
+      {
+        "src": "/images/hero/show-jerusalem-032-1440-044bb3cf259b16ab.webp",
+        "width": 1440,
+        "bytes": 178468
+      },
+      {
+        "src": "/images/hero/show-jerusalem-032-1600-2fda987bf4cba9fc.webp",
+        "width": 1600,
+        "bytes": 236660
+      }
+    ]
+  },
+  "/images/show-jerusalem-023.jpg": {
+    "width": 1600,
+    "height": 1068,
+    "variants": [
+      {
+        "src": "/images/hero/show-jerusalem-023-640-0b94bc9dce3c9fa6.webp",
+        "width": 640,
+        "bytes": 11250
+      },
+      {
+        "src": "/images/hero/show-jerusalem-023-960-a8b56724d986785c.webp",
+        "width": 960,
+        "bytes": 23070
+      },
+      {
+        "src": "/images/hero/show-jerusalem-023-1440-65ae5b61c7fc07d1.webp",
+        "width": 1440,
+        "bytes": 50816
+      },
+      {
+        "src": "/images/hero/show-jerusalem-023-1600-9d6b38005df46d16.webp",
+        "width": 1600,
+        "bytes": 67268
+      }
+    ]
+  },
+  "/images/show-jerusalem-030.jpg": {
+    "width": 1600,
+    "height": 1068,
+    "variants": [
+      {
+        "src": "/images/hero/show-jerusalem-030-640-90af1d1a5d184bf5.webp",
+        "width": 640,
+        "bytes": 35780
+      },
+      {
+        "src": "/images/hero/show-jerusalem-030-960-0b14c5ffa18bef14.webp",
+        "width": 960,
+        "bytes": 83218
+      },
+      {
+        "src": "/images/hero/show-jerusalem-030-1440-ce52f697040c7582.webp",
+        "width": 1440,
+        "bytes": 216544
+      },
+      {
+        "src": "/images/hero/show-jerusalem-030-1600-bcce9734c1448dad.webp",
+        "width": 1600,
+        "bytes": 287784
+      }
+    ]
+  },
+  "/images/show-tiktbt-018.jpg": {
+    "width": 1600,
+    "height": 1064,
+    "variants": [
+      {
+        "src": "/images/hero/show-tiktbt-018-640-0aef8c0096f58f62.webp",
+        "width": 640,
+        "bytes": 13604
+      },
+      {
+        "src": "/images/hero/show-tiktbt-018-960-b792e922378c7812.webp",
+        "width": 960,
+        "bytes": 26158
+      },
+      {
+        "src": "/images/hero/show-tiktbt-018-1440-2e15ea6adbcadf7b.webp",
+        "width": 1440,
+        "bytes": 52262
+      },
+      {
+        "src": "/images/hero/show-tiktbt-018-1600-f75b0cfb10fcc474.webp",
+        "width": 1600,
+        "bytes": 66328
+      }
+    ]
+  },
+  "/images/show-belleville-001.jpg": {
+    "width": 1000,
+    "height": 667,
+    "variants": [
+      {
+        "src": "/images/hero/show-belleville-001-640-80b00df6d91dbf65.webp",
+        "width": 640,
+        "bytes": 18352
+      },
+      {
+        "src": "/images/hero/show-belleville-001-960-70905ce61c4b76c2.webp",
+        "width": 960,
+        "bytes": 30818
+      },
+      {
+        "src": "/images/hero/show-belleville-001-1000-2e4ffe2325b8f5aa.webp",
+        "width": 1000,
+        "bytes": 33930
+      }
+    ]
+  },
+  "/images/show-john-034.jpg": {
+    "width": 1600,
+    "height": 1068,
+    "variants": [
+      {
+        "src": "/images/hero/show-john-034-640-70136a8b372bd271.webp",
+        "width": 640,
+        "bytes": 63288
+      },
+      {
+        "src": "/images/hero/show-john-034-960-5ca7212d1e8ef0e2.webp",
+        "width": 960,
+        "bytes": 121808
+      },
+      {
+        "src": "/images/hero/show-john-034-1440-e695be2596330588.webp",
+        "width": 1440,
+        "bytes": 229686
+      },
+      {
+        "src": "/images/hero/show-john-034-1600-e665e8403d37bab0.webp",
+        "width": 1600,
+        "bytes": 287818
+      }
+    ]
+  },
+  "/images/show-through-the-leaves-002.jpg": {
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      {
+        "src": "/images/hero/show-through-the-leaves-002-640-ba8c327eb84ffb0a.webp",
+        "width": 640,
+        "bytes": 10020
+      },
+      {
+        "src": "/images/hero/show-through-the-leaves-002-960-bdf4510d14ba9be9.webp",
+        "width": 960,
+        "bytes": 22938
+      },
+      {
+        "src": "/images/hero/show-through-the-leaves-002-1440-ee64d04ee16a4974.webp",
+        "width": 1440,
+        "bytes": 56374
+      },
+      {
+        "src": "/images/hero/show-through-the-leaves-002-1600-e8fd55780ba35f1e.webp",
+        "width": 1600,
+        "bytes": 76558
+      }
+    ]
+  },
+  "/images/show-test-001.jpg": {
+    "width": 900,
+    "height": 600,
+    "variants": [
+      {
+        "src": "/images/hero/show-test-001-640-8e7de74c0628ddf8.webp",
+        "width": 640,
+        "bytes": 18678
+      },
+      {
+        "src": "/images/hero/show-test-001-900-401059e845b8fccf.webp",
+        "width": 900,
+        "bytes": 34292
+      }
+    ]
+  },
+  "/images/show-tiktbt-004.jpg": {
+    "width": 1600,
+    "height": 1066,
+    "variants": [
+      {
+        "src": "/images/hero/show-tiktbt-004-640-b4adf35a7d856615.webp",
+        "width": 640,
+        "bytes": 28928
+      },
+      {
+        "src": "/images/hero/show-tiktbt-004-960-f5443176c7be7682.webp",
+        "width": 960,
+        "bytes": 59072
+      },
+      {
+        "src": "/images/hero/show-tiktbt-004-1440-f5e5c27da874c38d.webp",
+        "width": 1440,
+        "bytes": 147200
+      },
+      {
+        "src": "/images/hero/show-tiktbt-004-1600-d06620634f935a75.webp",
+        "width": 1600,
+        "bytes": 197092
+      }
+    ]
+  },
+  "/images/show-whistle-001.jpg": {
+    "width": 1600,
+    "height": 1072,
+    "variants": [
+      {
+        "src": "/images/hero/show-whistle-001-640-61e643bb91e93437.webp",
+        "width": 640,
+        "bytes": 20356
+      },
+      {
+        "src": "/images/hero/show-whistle-001-960-d1ae0ca661c26730.webp",
+        "width": 960,
+        "bytes": 39732
+      },
+      {
+        "src": "/images/hero/show-whistle-001-1440-c0eb458dbb0411cd.webp",
+        "width": 1440,
+        "bytes": 76466
+      },
+      {
+        "src": "/images/hero/show-whistle-001-1600-cf9d3ecac48c5f94.webp",
+        "width": 1600,
+        "bytes": 93080
+      }
+    ]
+  },
+  "/images/show-tiktbt-009.jpg": {
+    "width": 1600,
+    "height": 1064,
+    "variants": [
+      {
+        "src": "/images/hero/show-tiktbt-009-640-6177aa115266a278.webp",
+        "width": 640,
+        "bytes": 24878
+      },
+      {
+        "src": "/images/hero/show-tiktbt-009-960-b00f7e87e6e69977.webp",
+        "width": 960,
+        "bytes": 43836
+      },
+      {
+        "src": "/images/hero/show-tiktbt-009-1440-c2ed807046058ce7.webp",
+        "width": 1440,
+        "bytes": 85116
+      },
+      {
+        "src": "/images/hero/show-tiktbt-009-1600-5723e3a9d6a90fac.webp",
+        "width": 1600,
+        "bytes": 111274
+      }
+    ]
+  }
+}

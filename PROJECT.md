@@ -84,3 +84,8 @@ Fixed responsive text wrapping in AnimatedQuotes component.
 
 ## October 10 — audience signup repair (local only)
 Consent checkbox/version, fail-closed protected CRM proxy and truthful subscribed/review/error states implemented in isolated worktree. New unsuppressed signups enter CRM with durable consent/source evidence; old no-solicitation remains review-required. Requires CRM intake deployment first plus protected CRM_URL, CRM_AUTH and CRM_WEBSITE_SIGNUP_TOKEN, then edge abuse limits. No fallback credentials. Local production builds/typechecks and real 1440/390/320 browser→HTTP→isolated DB proofs passed. Not deployed. Full cross-repo review: ../crm-signup-release/reports/signup-2026-10-10/REVIEW.md.
+
+
+## November 29 — faster image delivery (Telegram 40042)
+Content-hashed responsive WebP versions of all 23 slideshow photos avoid request-time hero encoding. First visible image is eager/high priority; the next image starts only once the first is decoded, at low priority. Original bytes, order, styling, reduced-motion behavior and eight-second decoded-only slide advance preserved. Cached image hydration is explicitly handled. Gallery optimization uses cheaper WebP encoding instead of AVIF-first. New derivative URLs have one-year immutable caching; originals unchanged.
+Regenerate derivatives after modifying slideshow sources with `node scripts/generate-hero-images.cjs` (npm ci first); commit generated `lib/hero-images.json` and `public/images/hero`. File hashes change when content changes. No service or paid infrastructure added. Evidence/release/rollback: ../../audits/company-speed-40042/REPORT.md.
