@@ -610,6 +610,9 @@ export const productions: Production[] = [
     images: [
       "/images/show-festen-001.jpg",
       "/images/show-festen-002.jpg",
+      "/images/festen-dsc-5687.jpg",
+      "/images/festen-dsc-5757.jpg",
+      "/images/festen-dsc-5548.jpg",
     ],
     reviews: [
       { quote: "An absolutely shattering experience... The ensemble acting under director Jason Byrne is so truthful, so vivid, it is simply breathtaking", source: "Eye Weekly" },
