@@ -406,7 +406,7 @@ export const productions: Production[] = [
     dates: "April 6 - May 4, 2014",
     venue: "Berkeley Street Theatre",
     partnership: "In association with Canadian Stage",
-    synopsis: "Co-Artistic Director and co-founder Allan Hawco returned to the stage after a five-year hiatus to perform in Amy Herzog's Belleville. He worked alongside TCT ensemble member Christine Horne, as well as newcomers Dalmar Abuzied and Marsha Regis. A young American couple, Zack and Abby, have fled the uncertainties of post-9/11 America to forge a new life in the idyllic streets of Belleville, Paris. But as the cracks in their relationship begin to show, their downstairs neighbours Alioune and Amina become unwilling witnesses to a psychological unravelling that will leave no one untouched.",
+    synopsis: "Co-Artistic Director and co-founder Allan Hawco returned to the stage after a five-year hiatus to perform in Amy Herzog's Belleville. He worked alongside TCT ensemble member Christine Horne, as well as newcomers Dalmar Abuzeid and Marsha Regis. A young American couple, Zack and Abby, have fled the uncertainties of post-9/11 America to forge a new life in the idyllic streets of Belleville, Paris. But as the cracks in their relationship begin to show, their downstairs neighbours Alioune and Amina become unwilling witnesses to a psychological unravelling that will leave no one untouched.",
     cast: [
       { role: "Zack", actor: "Allan Hawco", headshot: "/images/cast/cast-005-allan-hawco.jpg" },
       { role: "Abby", actor: "Christine Horne", headshot: "/images/cast/cast-009-christine-horne.jpg" },
@@ -432,7 +432,7 @@ export const productions: Production[] = [
     reviews: [
       { quote: "It's the women who kill in this thriller", source: "J. Kelly Nestruck, The Globe and Mail" },
       { quote: "The Company Theatre's production of Belleville [combines] simple production techniques, sophisticated acting, and a story that will shake you", source: "Adnan Mohamedbhai, The Arts Guild" },
-      { quote: "Belleville is an unusually penetrating melodrama", source: "Robert Kushman, The National Post" },
+      { quote: "Belleville is an unusually penetrating melodrama", source: "Robert Cushman, The National Post" },
       { quote: "Company Theatre's Belleville a nail-biting drama", source: "Keith Bennie, blogTO" },
       { quote: "Both action and dialogue feel like they are unfolding for the first time right before your eyes", source: "Evan Andrew Mackay, Streets of Toronto" },
       { quote: "Intense performances and timely themes enrich this powerful look at two Americans in Paris", source: "Glenn Sumi, NOW Magazine" },
@@ -550,7 +550,7 @@ export const productions: Production[] = [
     dates: "September 10 - October 3, 2010",
     year: 2010,
     venue: "Tarragon Theatre Extra Space, Toronto",
-    synopsis: "Through the Leaves by German playwright Franz Xaver Kroetz was a landmark production for The Company Theatre, earning four Dora Mavor Moore Awards. The powerful two-hander explored the complex relationship between Martha, a butcher, and Otto, a labourer, in a raw and unflinching portrayal of loneliness and human connection. A moving performance in a bleak, cold, dark play that examines the difficulty of intimacy between two wounded souls.",
+    synopsis: "Through the Leaves by German playwright Franz Xaver Kroetz was a landmark production for The Company Theatre, earning two Dora Mavor Moore Awards. The powerful two-hander explored the complex relationship between Martha, a butcher, and Otto, a labourer, in a raw and unflinching portrayal of loneliness and human connection. A moving performance in a bleak, cold, dark play that examines the difficulty of intimacy between two wounded souls.",
     cast: [
       { role: "Otto", actor: "Nicholas Campbell", headshot: "/images/cast/cast-040-nicholas-campbell.jpg" },
       { role: "Martha", actor: "Maria Vacratsis", headshot: "/images/cast/cast-033-maria-vacratsis.jpg" }
@@ -563,8 +563,8 @@ export const productions: Production[] = [
     images: ["/images/show-through-the-leaves-002.jpg", "/images/show-through-the-leaves-003.jpg"],
     awards: [
       "2011 Dora Mavor Moore Award - Outstanding Production (Won)",
-      "2011 Dora Mavor Moore Award - Outstanding Performance (Male) - Nicholas Campbell (Won)",
-      "2011 Dora Mavor Moore Award - Outstanding Performance (Female) - Maria Vacratsis (Won)",
+      "2011 Dora Mavor Moore Award - Outstanding Performance (Male) - Nicholas Campbell (Nominated)",
+      "2011 Dora Mavor Moore Award - Outstanding Performance (Female) - Maria Vacratsis (Nominated)",
       "2011 Dora Mavor Moore Award - Outstanding Scenic Design - John Thompson (Won)",
       "2011 Dora Mavor Moore Award - Outstanding Direction - Philip Riccio (Nominated)"
     ],
