@@ -372,3 +372,7 @@ body {
   .jt-hero-row > div:last-child > .mt-6 { margin-top: 4px; }
   .jt-hero-row a[data-ticket-placement] { padding-block: 12px; }
 }
+#current .jt-hero-art {
+ mask-image: linear-gradient(to right,transparent 0.4%,black 2.35% 97.65%,transparent 99.6%),linear-gradient(to bottom,transparent .4%,black 3.8% 96.6%,transparent 99.6%),linear-gradient(to bottom,transparent 14%,black 23% 67%,transparent 80%),linear-gradient(to right,transparent .5%,black 19% 81%,transparent 99.5%);
+ mask-composite:intersect,intersect,add;
+}
