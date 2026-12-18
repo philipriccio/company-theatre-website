@@ -1,6 +1,5 @@
 "use client";
 
-import { scene } from "@/lib/stage-photos";
 import { useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
@@ -143,7 +142,7 @@ export default function ProductionGallery({ images, title, photographer }: Produ
             >
               <Image
                 src={src}
-                alt={scene(src, title)}
+                alt={`${title} - Photo ${index + 1}`}
                 fill
                 className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
                 sizes={index === 0 ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 50vw, 25vw"}
@@ -235,7 +234,7 @@ export default function ProductionGallery({ images, title, photographer }: Produ
             >
               <Image
                 src={images[currentIndex]}
-                alt={scene(images[currentIndex], title)}
+                alt={`${title} - Photo ${currentIndex + 1}`}
                 fill
                 className="object-contain"
                 sizes="100vw"
@@ -278,7 +277,7 @@ export default function ProductionGallery({ images, title, photographer }: Produ
                   >
                     <Image
                       src={src}
-                      alt={scene(src, title)}
+                      alt={`Thumbnail ${index + 1}`}
                       fill
                       className="object-cover"
                       sizes="80px"

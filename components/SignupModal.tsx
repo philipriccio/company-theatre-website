@@ -132,16 +132,16 @@ export default function SignupModal({ isOpen, onClose }: SignupModalProps) {
         </button>
 
         <h3 id="newsletter-title" className="text-2xl font-bold uppercase tracking-[0.05em] text-white md:text-3xl">
-          Get first word on our next production.
+          Stay in the loop
         </h3>
         <p className="mt-4 text-base leading-7 text-white/72">
-          Join our mailing list for production news and ticket updates.
+          Join our mailing list for ticket updates, behind-the-scenes content, and first word on what&apos;s next.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label className="relative block">
-              <span className="mb-2 block text-sm text-white/80">First name (optional)</span>
+              <span className="mb-2 block text-sm text-white/80">First name</span>
               <User className="absolute left-4 bottom-4 text-gray-400" size={18} />
               <input
                 type="text"
@@ -153,7 +153,7 @@ export default function SignupModal({ isOpen, onClose }: SignupModalProps) {
               />
             </label>
             <label className="relative block">
-              <span className="mb-2 block text-sm text-white/80">Last name (optional)</span>
+              <span className="mb-2 block text-sm text-white/80">Last name</span>
               <User className="absolute left-4 bottom-4 text-gray-400" size={18} />
               <input
                 type="text"

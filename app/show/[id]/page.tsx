@@ -7,7 +7,7 @@ import { getProductionById, getAllProductions, currentProduction } from "@/lib/d
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import CastCreativesTabs from "@/components/CastCreativesTabs";
-import { scene, photoPosition } from "@/lib/stage-photos";
+import { photoPosition } from "@/lib/stage-photos";
 import ProductionGallery from "@/components/ProductionGallery";
 import { ProductionSchema } from "@/components/StructuredData";
 
@@ -103,7 +103,7 @@ export default async function ShowPage({ params }: ShowPageProps) {
           {hasImages ? (
             <Image
               src={production.images[0]}
-              alt={scene(production.images[0], production.title)}
+              alt={production.title}
               fill
               className="object-cover stage-crop" style={photoPosition(production.images[0])}
               priority
@@ -132,10 +132,11 @@ export default async function ShowPage({ params }: ShowPageProps) {
             {/* Main Content */}
             <div className="lg:col-span-2">
               <div className="flex flex-wrap gap-x-6 gap-y-2 mb-8 text-sm font-bold underline underline-offset-4">
-                {(production.cast.length > 0 || production.crew.length > 0) && <a className="py-3" href="#cast">Cast &amp; creatives ↓</a>}
-                {hasImages && <a className="py-3" href="#photos">Production photos ↓</a>}
+                {(production.cast.length > 0 || production.crew.length > 0) && <a className="py-3" href="#cast">More Information</a>}
+                {hasImages && <a className="py-3" aria-label="Production Photos" href="#photos">Production Photos</a>}
               </div>
 
+              <span className="block mb-4 text-sm text-gray-600">{isPast ? "Closed" : "Book Tickets"}</span>
               {/* Show Details */}
               <div className="space-y-6 mb-8">
                 {production.playwright && (
@@ -187,7 +188,7 @@ export default async function ShowPage({ params }: ShowPageProps) {
                   <h2 className="heading-md text-xl mb-4">What People Are Saying</h2>
                   {production.quotes.map((quote, index) => (
                     <blockquote key={index} className="border-l-4 border-accent pl-6 py-2">
-                      <p className="text-lg font-medium text-gray-900 mb-2">“{quote.text}”</p>
+                      <p className="text-lg font-medium text-gray-900 mb-2">&quot;{quote.text}&quot;</p>
                       <cite className="text-sm text-gray-500 not-italic">— {quote.source}</cite>
                     </blockquote>
                   ))}
@@ -200,7 +201,7 @@ export default async function ShowPage({ params }: ShowPageProps) {
                   <h2 className="heading-md text-xl mb-4">Reviews</h2>
                   {production.reviews.map((review, index) => (
                     <blockquote key={index} className="border-l-4 border-gray-300 pl-6 py-2">
-                      <p className="text-gray-700 mb-2">“{review.quote}”</p>
+                      <p className="text-gray-700 mb-2">&quot;{review.quote}&quot;</p>
                       <cite className="text-sm text-gray-500 not-italic">— {review.source}</cite>
                     </blockquote>
                   ))}

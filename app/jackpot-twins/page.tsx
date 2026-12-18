@@ -110,17 +110,16 @@ export default function JackpotTwinsPage() {
               David and Hannah Mirvish and The Company Theatre Present
             </p>
             <p className="mt-6 text-lg md:text-2xl font-bold text-balance">
-              <span className="whitespace-nowrap">March 9–28, 2027</span> · CAA Theatre, Toronto
+              A new comedy by Philip Riccio · <span className="whitespace-nowrap">March 9–28, 2027</span> · CAA Theatre, Toronto
             </p>
-            <p className="mt-2 text-white/85">A new comedy by Philip Riccio</p>
             <div className="mt-6 flex flex-col items-center gap-2">
               <a href="https://www.mirvish.com/shows/jackpot-twins" data-ticket-placement="production_hero_tickets"
                 target="_blank" rel="noreferrer" className="bg-accent text-white font-bold text-sm uppercase tracking-wide px-4 py-4 inline-flex items-center justify-center gap-2 hover:underline">
-                Buy tickets at Mirvish <span aria-hidden="true">↗</span>
+                Buy Tickets at Mirvish.com <span aria-hidden="true">↗</span>
               </a>
               <a href="https://jackpottwins.ca" data-analytics-placement="production_hero"
                 target="_blank" rel="noreferrer" className="py-3 text-sm text-white underline underline-offset-4">
-                Explore the official show site <span aria-hidden="true">↗</span>
+                Visit Official Production Website <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>

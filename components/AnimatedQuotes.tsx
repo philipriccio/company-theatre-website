@@ -1,6 +1,6 @@
 "use client";
 
-import { scene, photoPosition } from "@/lib/stage-photos";
+import { photoPosition } from "@/lib/stage-photos";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import heroImages from "@/lib/hero-images.json";
@@ -244,7 +244,7 @@ export default function AnimatedQuotes() {
               height={heroAsset(image.src).height}
               ref={photo => { if (photo?.complete && photo.naturalWidth > 0) markPhotoDecoded(index, photo); }}
               onLoad={event => markPhotoDecoded(index, event.currentTarget)}
-              alt={scene(image.src, image.alt)}
+              alt={image.alt}
               className="absolute inset-0 w-full h-full object-cover stage-crop" style={photoPosition(image.src)}
               loading="eager"
               fetchPriority={index === 0 ? "high" : "low"}

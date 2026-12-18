@@ -71,7 +71,7 @@ export default function Footer() {
             <h3 className="heading-md text-base mb-6 text-white">Explore</h3>
             <ul className="space-y-3">
               <li><Link href="/#current" className="footer-link text-white/70 hover:text-white">Current Production</Link></li>
-              <li><Link href="/#productions" className="footer-link text-white/70 hover:text-white">Past shows</Link></li>
+              <li><Link href="/#productions" className="footer-link text-white/70 hover:text-white">Past Productions</Link></li>
               <li><Link href="/#about" className="footer-link text-white/70 hover:text-white">About Us</Link></li>
               <li><Link href="/support" className="footer-link text-white/70 hover:text-white">Support Us</Link></li>
             </ul>
@@ -97,10 +97,10 @@ export default function Footer() {
         <div className="py-12 border-t border-white/20">
           <div className="max-w-2xl mx-auto text-center">
             <h3 className="text-2xl md:text-3xl font-bold uppercase tracking-wide mb-3 text-white">
-              Get first word on our next production.
+              Keep in Touch
             </h3>
             <p className="text-white/60 mb-8">
-              Join our mailing list for production news and ticket updates.
+              Join our mailing list for news, updates, and exclusive invitations.
             </p>
             <SignupButton className="px-8 py-4 bg-accent hover:bg-accent/90 text-white font-bold uppercase tracking-wide rounded-lg transition-all inline-flex items-center gap-2">
               Sign Up

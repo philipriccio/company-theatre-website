@@ -46,7 +46,7 @@ export default function Navigation() {
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
           <Link href="/#productions" className="nav-link text-white/80 hover:text-white">
-            Past shows
+            Productions
           </Link>
           <Link href="/#about" className="nav-link text-white/80 hover:text-white">
             About
@@ -81,7 +81,7 @@ export default function Navigation() {
               className="nav-link text-white/80 hover:text-white py-2"
               onClick={closeMenu}
             >
-              Past shows
+              Productions
             </Link>
             <Link
               href="/#about"

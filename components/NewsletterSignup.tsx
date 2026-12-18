@@ -75,7 +75,7 @@ export default function NewsletterSignup({ showNameFields = true, compact = fals
         {showNameFields && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label className="relative block">
-              <span className="mb-2 block text-sm text-white/80">First name (optional)</span>
+              <span className="mb-2 block text-sm text-white/80">First name</span>
               <User className="absolute left-4 bottom-4 text-gray-400" size={compact ? 18 : 20} />
               <input
                 type="text"
@@ -87,7 +87,7 @@ export default function NewsletterSignup({ showNameFields = true, compact = fals
               />
             </label>
             <label className="relative block">
-              <span className="mb-2 block text-sm text-white/80">Last name (optional)</span>
+              <span className="mb-2 block text-sm text-white/80">Last name</span>
               <User className="absolute left-4 bottom-4 text-gray-400" size={compact ? 18 : 20} />
               <input
                 type="text"
