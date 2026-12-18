@@ -30,33 +30,14 @@ export default async function Home({
         <AnimatedQuotes />
       </section>
 
-      <section className="relative bg-black py-16 md:py-24 overflow-hidden">
-        <div className="container-main">
-          <div className="max-w-4xl mx-auto text-center mb-12">
-            <p className="text-accent font-bold uppercase tracking-[0.2em] text-sm mb-4">Radically Live Theatre</p>
-          </div>
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="mb-8 flex justify-center">
-              <Image
-                src="/images/logo.svg"
-                alt="The Company Theatre"
-                width={500}
-                height={160}
-                className="h-36 md:h-48 w-auto brightness-0 invert"
-                id="color-logo"
-              />
-            </div>
-            <div className="text-xl md:text-3xl text-white font-black uppercase tracking-tight leading-tight mb-10 space-y-2 brightness-110">
-              <p>Twenty years of fearless theatre.</p>
-              <p>World-class actors.</p>
-              <p>Stories that stay with you.</p>
-            </div>
-            <div className="flex justify-center">
-              <Link href="#about" className="btn-secondary border-white text-white hover:bg-white hover:text-black">
-                Our Story
-              </Link>
-            </div>
-          </div>
+      <section className="relative bg-black py-12 md:py-16">
+        <div className="container-main px-6 text-center">
+          <p className="text-2xl md:text-4xl text-white font-bold tracking-tight mb-6">
+            Independent theatre in Toronto since 2005.
+          </p>
+          <Link href="#about" className="btn-secondary border-white text-white hover:bg-white hover:text-black">
+            Our Story
+          </Link>
         </div>
       </section>
 
@@ -67,8 +48,8 @@ export default async function Home({
           <div className="flex items-end justify-between mb-12">
             <div>
               <span className="body-sm text-gray-600 mb-2 block">Archive</span>
-              <h2 className="heading-lg">Past Productions</h2>
-              <p className="body-sm text-gray-600 mt-2">{productions.length} productions from 2005–2023</p>
+              <h2 className="heading-lg">Past shows</h2>
+              <p className="body-sm text-gray-600 mt-2">{productions.length} selected productions · 2005–2023</p>
             </div>
           </div>
 
@@ -85,7 +66,7 @@ export default async function Home({
                       src={production.images[0]}
                       alt={production.title}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
                     />
                   ) : (
                     <div className="absolute inset-0 bg-gradient-to-br from-gray-700 via-gray-800 to-gray-900 flex items-center justify-center">
@@ -95,16 +76,12 @@ export default async function Home({
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 </div>
                 <div className="p-6">
-                  <span className="body-sm text-gray-600 mb-2 block">{production.dates || production.year}</span>
-                  <h3 className="heading-md text-xl group-hover:text-accent transition-colors mb-2">
-                    {production.title}
-                  </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed line-clamp-3 md:line-clamp-4">
-                    {production.synopsis}
-                  </p>
-                  <div className="flex gap-3 mt-4">
-                    <span className="btn-secondary text-xs py-2 px-4">Explore {production.title}</span>
-                    <span className="btn-secondary text-xs py-2 px-4">Closed</span>
+                  <span className="body-sm text-gray-600 mb-2 block">{production.year ?? production.dates?.match(/\b(?:19|20)\d{2}\b/)?.[0]}</span>
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="heading-md text-xl group-hover:text-accent transition-colors">
+                      {production.title}
+                    </h3>
+                    <span aria-hidden="true" className="text-accent text-2xl">→</span>
                   </div>
                 </div>
               </Link>
@@ -123,7 +100,7 @@ export default async function Home({
               <p>{theatreInfo.about.approach}</p>
             </div>
             <div className="mt-12 pt-10 border-t border-white/20">
-              <p className="text-white/60 italic text-lg">{theatreInfo.about.stats}</p>
+              <p className="text-white/60 italic text-lg">13 productions. 15+ awards. Independent theatre since 2005.</p>
             </div>
             <div className="mt-12 flex flex-wrap gap-10 justify-center">
               <div>
@@ -131,8 +108,8 @@ export default async function Home({
                 <p className="body-sm text-white/60 mt-1">Productions</p>
               </div>
               <div>
-                <span className="heading-xl text-accent">20</span>
-                <p className="body-sm text-white/60 mt-1">Years</p>
+                <span className="heading-xl text-accent">2005</span>
+                <p className="body-sm text-white/60 mt-1">Founded</p>
               </div>
               <div>
                 <span className="heading-xl text-accent">15+</span>

@@ -7,6 +7,7 @@ import { getProductionById, getAllProductions, currentProduction } from "@/lib/d
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import CastCreativesTabs from "@/components/CastCreativesTabs";
+import { scene, photoPosition } from "@/lib/stage-photos";
 import ProductionGallery from "@/components/ProductionGallery";
 import { ProductionSchema } from "@/components/StructuredData";
 
@@ -102,9 +103,9 @@ export default async function ShowPage({ params }: ShowPageProps) {
           {hasImages ? (
             <Image
               src={production.images[0]}
-              alt={production.title}
+              alt={scene(production.images[0], production.title)}
               fill
-              className="object-cover object-top"
+              className="object-cover stage-crop" style={photoPosition(production.images[0])}
               priority
             />
           ) : (
@@ -116,7 +117,7 @@ export default async function ShowPage({ params }: ShowPageProps) {
           
           {/* Hero Content */}
           <div className="absolute bottom-0 left-0 right-0 container-main px-6 pb-8 md:pb-12">
-            <h1 className="heading-xl text-white mb-4">{production.title}</h1>
+            <h1 className="heading-xl text-white mb-4 [overflow-wrap:anywhere] max-sm:!text-[9vw]">{production.title}</h1>
             {production.dates && (
               <p className="text-white/80 text-lg md:text-xl font-medium">{production.dates}</p>
             )}
@@ -130,17 +131,9 @@ export default async function ShowPage({ params }: ShowPageProps) {
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Main Content */}
             <div className="lg:col-span-2">
-              {/* Dual CTAs */}
-              <div className="flex flex-wrap gap-4 mb-8">
-                <button className="btn-secondary flex-1 sm:flex-none justify-center">
-                  More Information
-                </button>
-                <button 
-                  className={`btn-primary flex-1 sm:flex-none justify-center ${isPast ? 'opacity-50 cursor-not-allowed' : ''}`}
-                  disabled={isPast}
-                >
-                  {isPast ? "Closed" : "Book Tickets"}
-                </button>
+              <div className="flex flex-wrap gap-x-6 gap-y-2 mb-8 text-sm font-bold underline underline-offset-4">
+                {(production.cast.length > 0 || production.crew.length > 0) && <a className="py-3" href="#cast">Cast &amp; creatives ↓</a>}
+                {hasImages && <a className="py-3" href="#photos">Production photos ↓</a>}
               </div>
 
               {/* Show Details */}
@@ -194,7 +187,7 @@ export default async function ShowPage({ params }: ShowPageProps) {
                   <h2 className="heading-md text-xl mb-4">What People Are Saying</h2>
                   {production.quotes.map((quote, index) => (
                     <blockquote key={index} className="border-l-4 border-accent pl-6 py-2">
-                      <p className="text-lg font-medium text-gray-900 mb-2">"{quote.text}"</p>
+                      <p className="text-lg font-medium text-gray-900 mb-2">“{quote.text}”</p>
                       <cite className="text-sm text-gray-500 not-italic">— {quote.source}</cite>
                     </blockquote>
                   ))}
@@ -207,7 +200,7 @@ export default async function ShowPage({ params }: ShowPageProps) {
                   <h2 className="heading-md text-xl mb-4">Reviews</h2>
                   {production.reviews.map((review, index) => (
                     <blockquote key={index} className="border-l-4 border-gray-300 pl-6 py-2">
-                      <p className="text-gray-700 mb-2">"{review.quote}"</p>
+                      <p className="text-gray-700 mb-2">“{review.quote}”</p>
                       <cite className="text-sm text-gray-500 not-italic">— {review.source}</cite>
                     </blockquote>
                   ))}
@@ -295,7 +288,7 @@ export default async function ShowPage({ params }: ShowPageProps) {
 
       {/* Cast & Creatives */}
       {(production.cast.length > 0 || production.crew.length > 0) && (
-        <section className="section-padding bg-white">
+        <section id="cast" className="scroll-mt-20 section-padding bg-white">
           <div className="container-main">
             <h2 className="heading-lg mb-0">Cast & Creatives</h2>
             <CastCreativesTabs cast={production.cast} crew={production.crew} />
@@ -305,7 +298,7 @@ export default async function ShowPage({ params }: ShowPageProps) {
 
       {/* Production Photos */}
       {hasImages && (
-        <section className="section-padding bg-gray-50">
+        <section id="photos" className="scroll-mt-20 section-padding bg-gray-50">
           <div className="container-main">
             <h2 className="heading-lg mb-8">Production Photos</h2>
             <ProductionGallery images={production.images} title={production.title} />

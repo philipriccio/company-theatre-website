@@ -1,5 +1,6 @@
 "use client";
 
+import { scene } from "@/lib/stage-photos";
 import { useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
@@ -30,6 +31,18 @@ export default function ProductionGallery({ images, title, photographer }: Produ
     };
   }, [lightboxOpen]);
 
+  const closeLightbox = () => {
+    setLightboxOpen(false);
+  };
+
+  const goToPrevious = useCallback(() => {
+    setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+  }, [images.length]);
+
+  const goToNext = useCallback(() => {
+    setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+  }, [images.length]);
+
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -50,7 +63,7 @@ export default function ProductionGallery({ images, title, photographer }: Produ
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [lightboxOpen, currentIndex, images.length]);
+  }, [lightboxOpen, goToNext, goToPrevious]);
 
   if (images.length === 0) return null;
 
@@ -61,18 +74,6 @@ export default function ProductionGallery({ images, title, photographer }: Produ
     setCurrentIndex(index);
     setLightboxOpen(true);
   };
-
-  const closeLightbox = () => {
-    setLightboxOpen(false);
-  };
-
-  const goToPrevious = useCallback(() => {
-    setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
-  }, [images.length]);
-
-  const goToNext = useCallback(() => {
-    setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
-  }, [images.length]);
 
   const goToIndex = (index: number) => {
     setCurrentIndex(index);
@@ -142,9 +143,9 @@ export default function ProductionGallery({ images, title, photographer }: Produ
             >
               <Image
                 src={src}
-                alt={`${title} - Photo ${index + 1}`}
+                alt={scene(src, title)}
                 fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
                 sizes={index === 0 ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 50vw, 25vw"}
               />
               {/* Hover overlay */}
@@ -234,7 +235,7 @@ export default function ProductionGallery({ images, title, photographer }: Produ
             >
               <Image
                 src={images[currentIndex]}
-                alt={`${title} - Photo ${currentIndex + 1}`}
+                alt={scene(images[currentIndex], title)}
                 fill
                 className="object-contain"
                 sizes="100vw"
@@ -277,7 +278,7 @@ export default function ProductionGallery({ images, title, photographer }: Produ
                   >
                     <Image
                       src={src}
-                      alt={`Thumbnail ${index + 1}`}
+                      alt={scene(src, title)}
                       fill
                       className="object-cover"
                       sizes="80px"

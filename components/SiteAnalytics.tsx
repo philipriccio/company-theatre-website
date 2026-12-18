@@ -30,6 +30,10 @@ export default function SiteAnalytics() {
       const anchor = (event.target as Element)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!anchor) return;
       try {
+        if (anchor.dataset.analyticsPlacement === "header_jackpot_twins") {
+          gaEvent("show_navigation", { placement: "header_jackpot_twins", page_path: location.pathname });
+          return;
+        }
         const result = decorate(anchor);
         if (result) { const { event: name, ...params } = result; gaEvent(name, params); }
       } catch { /* Preserve navigation. */ }

@@ -331,3 +331,7 @@ body {
 .skip-link{position:fixed;top:8px;left:8px;transform:translateY(-160%);z-index:10000;background:white;color:#111;padding:12px 18px;font-weight:700}.skip-link:focus{transform:none}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1663a6;outline-offset:4px}.bg-black .text-accent{color:#ff765f}.bg-black .btn-secondary{color:#fff;border-color:#fff}.bg-black .btn-secondary:hover{color:#111;background:#fff}.btn-primary,.bg-accent{background-color:#c32b16}.btn-primary:hover{background-color:#a72312}.slideshow-paused *{animation-play-state:paused!important}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .bg-accent a{color:white}.bg-gray-100 .text-gray-500{color:#4b5563}
+
+.stage-crop { object-position: var(--stage-x, 50%) 35%; }
+@media (min-width: 768px) { .stage-crop { object-position: center; } }
+:where(a,button,input):focus-visible { outline: 3px solid #5bb8e8; outline-offset: 3px; }

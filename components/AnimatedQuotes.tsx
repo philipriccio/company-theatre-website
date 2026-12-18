@@ -1,5 +1,6 @@
 "use client";
 
+import { scene, photoPosition } from "@/lib/stage-photos";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import heroImages from "@/lib/hero-images.json";
@@ -180,15 +181,6 @@ export default function AnimatedQuotes() {
     setCurrentQuoteIndex((prev) => (prev + 1) % quotes.length);
   }, []);
 
-  // Automatic slideshow: advance every eight seconds only after the next frame decodes.
-  useEffect(() => {
-    if(reducedMotion)return;
-    const slideInterval = setInterval(() => {
-      setCurrentSlideIndex((prev) => loadedSlides.current.has((prev + 1) % slideshowImages.length) ? (prev + 1) % slideshowImages.length : prev);
-    }, 8000);
-    return () => clearInterval(slideInterval);
-  }, [reducedMotion]);
-
   useEffect(() => {
     if(reducedMotion)return;
     let timeout: NodeJS.Timeout;
@@ -212,12 +204,17 @@ export default function AnimatedQuotes() {
         // Quote displayed, hold for reading - faster for more energy
         timeout = setTimeout(() => {
           setPhase("exiting");
-        }, 2500);
+        }, 4800);
         break;
       
       case "exiting":
         // Letters scatter away - faster exit
         timeout = setTimeout(() => {
+          // Swap the photograph between quotes, never mid-read.
+          setCurrentSlideIndex(prev => {
+            const next = (prev + 1) % slideshowImages.length;
+            return loadedSlides.current.has(next) ? next : prev;
+          });
           nextQuote();
           setPhase("scattered");
         }, 600);
@@ -234,7 +231,7 @@ export default function AnimatedQuotes() {
         {slideshowImages.map((image, index) => (index === currentSlideIndex || (!reducedMotion && firstPhotoDecoded && index === (currentSlideIndex + 1) % slideshowImages.length)) ? (
           <div
             key={index}
-            className="absolute inset-0 transition-opacity duration-1000"
+            className="absolute inset-0 transition-opacity duration-500"
             style={{ opacity: index === currentSlideIndex ? 1 : 0 }}
           >
             {/* Deploy-time responsive WebP avoids first-visitor image encoding. */}
@@ -247,8 +244,8 @@ export default function AnimatedQuotes() {
               height={heroAsset(image.src).height}
               ref={photo => { if (photo?.complete && photo.naturalWidth > 0) markPhotoDecoded(index, photo); }}
               onLoad={event => markPhotoDecoded(index, event.currentTarget)}
-              alt={image.alt}
-              className="absolute inset-0 w-full h-full object-cover animate-zoom object-top md:object-center"
+              alt={scene(image.src, image.alt)}
+              className="absolute inset-0 w-full h-full object-cover stage-crop" style={photoPosition(image.src)}
               loading="eager"
               fetchPriority={index === 0 ? "high" : "low"}
               decoding="async"

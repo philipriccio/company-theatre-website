@@ -95,36 +95,34 @@ export default function JackpotTwinsPage() {
           </div>
         </div>
 
-        {/* Hero Image — poster displayed clean, no overlay */}
-        <div className="relative bg-black">
+        <div className="bg-black lg:grid lg:grid-cols-[56%_44%] lg:items-center max-w-[1600px] mx-auto">
           <Image
             src="/images/jackpot-twins/title-card.png"
             alt="Jackpot Twins — A New Comedy by Philip Riccio"
             width={1536}
             height={1024}
-            sizes="100vw"
+            sizes="(min-width:1024px) 56vw, 100vw"
             className="w-full h-auto"
             priority
           />
-        </div>
-
-        {/* Details below poster */}
-        <div className="bg-black container-main px-6 py-8 md:py-12 text-center">
-          <p className="text-white/80 text-lg md:text-xl font-medium">
-            A new comedy by Philip Riccio · March 9–28, 2027 · CAA Theatre, Toronto
-          </p>
-          <p className="mt-3 text-white/50 text-sm md:text-base font-semibold uppercase tracking-wide">
-            David and Hannah Mirvish and The Company Theatre Present
-          </p>
-          <div className="mt-8">
-            <Link
-              href="https://jackpottwins.ca" data-analytics-placement="production_hero"
-              target="_blank"
-              rel="noreferrer"
-              className="btn-primary inline-flex items-center justify-center text-lg px-10 py-4"
-            >
-              Visit Official Production Website
-            </Link>
+          <div className="px-5 py-8 md:px-10 text-center text-white">
+            <p className="text-white/70 text-xs md:text-sm font-semibold uppercase tracking-wide text-balance">
+              David and Hannah Mirvish and The Company Theatre Present
+            </p>
+            <p className="mt-6 text-lg md:text-2xl font-bold text-balance">
+              <span className="whitespace-nowrap">March 9–28, 2027</span> · CAA Theatre, Toronto
+            </p>
+            <p className="mt-2 text-white/85">A new comedy by Philip Riccio</p>
+            <div className="mt-6 flex flex-col items-center gap-2">
+              <a href="https://www.mirvish.com/shows/jackpot-twins" data-ticket-placement="production_hero_tickets"
+                target="_blank" rel="noreferrer" className="bg-accent text-white font-bold text-sm uppercase tracking-wide px-4 py-4 inline-flex items-center justify-center gap-2 hover:underline">
+                Buy tickets at Mirvish <span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://jackpottwins.ca" data-analytics-placement="production_hero"
+                target="_blank" rel="noreferrer" className="py-3 text-sm text-white underline underline-offset-4">
+                Explore the official show site <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

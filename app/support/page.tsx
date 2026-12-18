@@ -38,7 +38,7 @@ export default function SupportPage() {
           <p className="body-lg mx-auto max-w-2xl text-white/75">
             Your support helps The Company Theatre bring bold stories and
             extraordinary Canadian artists to the stage. Every contribution
-            makes the next production possible.
+            helps make the next production possible—for example, supporting the rehearsal time artists need to bring a story to life.
           </p>
         </div>
       </header>
@@ -52,6 +52,13 @@ export default function SupportPage() {
               Choose a one-time or monthly gift below through Zeffy to support
               The Company Theatre.
             </p>
+          </div>
+
+          <div className="mb-8 text-center">
+            <Link href={zeffyForm} data-analytics-placement="support_zeffy" target="_blank" rel="noopener noreferrer" className="btn-secondary">
+              Donate on Zeffy <ExternalLink aria-hidden="true" size={16} />
+            </Link>
+            <p className="mt-4 text-sm text-gray-600">The secure form loads below. If it does not appear, use the direct Zeffy link.</p>
           </div>
 
           <div className="mx-auto max-w-3xl bg-white p-4 shadow-sm sm:p-8 md:p-10">

@@ -74,8 +74,9 @@ export default function NewsletterSignup({ showNameFields = true, compact = fals
       <form onSubmit={handleSubmit} className="space-y-4">
         {showNameFields && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="relative">
-              <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={compact ? 18 : 20} />
+            <label className="relative block">
+              <span className="mb-2 block text-sm text-white/80">First name (optional)</span>
+              <User className="absolute left-4 bottom-4 text-gray-400" size={compact ? 18 : 20} />
               <input
                 type="text"
                 value={firstName}
@@ -84,9 +85,10 @@ export default function NewsletterSignup({ showNameFields = true, compact = fals
                 className={inputClass}
                 disabled={status === "loading" || status === "success"}
               />
-            </div>
-            <div className="relative">
-              <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={compact ? 18 : 20} />
+            </label>
+            <label className="relative block">
+              <span className="mb-2 block text-sm text-white/80">Last name (optional)</span>
+              <User className="absolute left-4 bottom-4 text-gray-400" size={compact ? 18 : 20} />
               <input
                 type="text"
                 value={lastName}
@@ -95,13 +97,14 @@ export default function NewsletterSignup({ showNameFields = true, compact = fals
                 className={inputClass}
                 disabled={status === "loading" || status === "success"}
               />
-            </div>
+            </label>
           </div>
         )}
         
-        <div className="flex flex-col sm:flex-row gap-4">
-          <div className="relative flex-1">
-            <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={compact ? 18 : 20} />
+        <div className="flex flex-col sm:flex-row sm:items-end gap-4">
+          <label className="relative block flex-1">
+              <span className="mb-2 block text-sm text-white/80">Email address</span>
+            <Mail className="absolute left-4 bottom-4 text-gray-400" size={compact ? 18 : 20} />
             <input
               type="email"
               value={email}
@@ -111,7 +114,7 @@ export default function NewsletterSignup({ showNameFields = true, compact = fals
               disabled={status === "loading" || status === "success"}
               required
             />
-          </div>
+          </label>
           <button
             type="submit"
             disabled={status === "loading" || status === "success" || !email || !consent}

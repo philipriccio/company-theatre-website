@@ -3,7 +3,7 @@
 import { gaEvent } from "@/lib/campaign-analytics";
 import { CONSENT_TEXT, CONSENT_VERSION } from "@/lib/signup-contract";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { X, Mail, User, ArrowRight, Check, Loader2 } from "lucide-react";
 
 interface SignupModalProps {
@@ -12,6 +12,7 @@ interface SignupModalProps {
 }
 
 export default function SignupModal({ isOpen, onClose }: SignupModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
@@ -23,6 +24,7 @@ export default function SignupModal({ isOpen, onClose }: SignupModalProps) {
     onClose();
     // Reset form after close animation
     setTimeout(() => {
+      setConsent(false);
       setFirstName("");
       setLastName("");
       setEmail("");
@@ -32,22 +34,39 @@ export default function SignupModal({ isOpen, onClose }: SignupModalProps) {
   }, [onClose]);
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!isOpen) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialogRef.current?.querySelector<HTMLInputElement>("input")?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        handleClose();
+      }
+      if (event.key !== "Tab") return;
+      const elements = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), input:not([disabled]), a[href], [tabindex="0"]'
+      ) ?? []);
+      const first = elements[0];
+      const last = elements[elements.length - 1];
+      if (!first) {
+        event.preventDefault();
+        dialogRef.current?.focus();
+      } else if (event.shiftKey && (document.activeElement === first || !dialogRef.current?.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialogRef.current?.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus?.isConnected) previousFocus.focus();
     };
-  }, [isOpen]);
-
-  useEffect(() => {
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) handleClose();
-    };
-    window.addEventListener("keydown", handleEsc);
-    return () => window.removeEventListener("keydown", handleEsc);
   }, [isOpen, handleClose]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -91,7 +110,7 @@ export default function SignupModal({ isOpen, onClose }: SignupModalProps) {
   return (
     <div
       role="dialog" aria-modal="true" aria-labelledby="newsletter-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-4"
       onClick={handleClose}
     >
       {/* Backdrop */}
@@ -99,6 +118,8 @@ export default function SignupModal({ isOpen, onClose }: SignupModalProps) {
 
       {/* Modal */}
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         className="relative w-full max-w-md max-h-[90dvh] overflow-y-auto bg-black border border-white/20 shadow-[12px_12px_0_0_#ff3b1d] p-8 md:p-10"
         onClick={(e) => e.stopPropagation()}
       >
@@ -111,16 +132,17 @@ export default function SignupModal({ isOpen, onClose }: SignupModalProps) {
         </button>
 
         <h3 id="newsletter-title" className="text-2xl font-bold uppercase tracking-[0.05em] text-white md:text-3xl">
-          Stay in the loop
+          Get first word on our next production.
         </h3>
         <p className="mt-4 text-base leading-7 text-white/72">
-          Join our mailing list for ticket updates, behind-the-scenes content, and first word on what&apos;s next.
+          Join our mailing list for production news and ticket updates.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="relative">
-              <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+            <label className="relative block">
+              <span className="mb-2 block text-sm text-white/80">First name (optional)</span>
+              <User className="absolute left-4 bottom-4 text-gray-400" size={18} />
               <input
                 type="text"
                 value={firstName}
@@ -129,9 +151,10 @@ export default function SignupModal({ isOpen, onClose }: SignupModalProps) {
                 className="w-full pl-11 pr-4 py-3 bg-white/10 border border-white/30 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent transition-all"
                 disabled={status === "loading" || status === "success"}
               />
-            </div>
-            <div className="relative">
-              <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+            </label>
+            <label className="relative block">
+              <span className="mb-2 block text-sm text-white/80">Last name (optional)</span>
+              <User className="absolute left-4 bottom-4 text-gray-400" size={18} />
               <input
                 type="text"
                 value={lastName}
@@ -140,11 +163,12 @@ export default function SignupModal({ isOpen, onClose }: SignupModalProps) {
                 className="w-full pl-11 pr-4 py-3 bg-white/10 border border-white/30 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent transition-all"
                 disabled={status === "loading" || status === "success"}
               />
-            </div>
+            </label>
           </div>
 
-          <div className="relative">
-            <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+          <label className="relative block">
+              <span className="mb-2 block text-sm text-white/80">Email address</span>
+            <Mail className="absolute left-4 bottom-4 text-gray-400" size={18} />
             <input
               type="email"
               value={email}
@@ -154,7 +178,7 @@ export default function SignupModal({ isOpen, onClose }: SignupModalProps) {
               disabled={status === "loading" || status === "success"}
               required
             />
-          </div>
+          </label>
 
         <label className="flex items-start gap-3 text-sm text-white/80 leading-5">
           <input type="checkbox" name="consent" required checked={consent} onChange={e => setConsent(e.target.checked)} disabled={status === "loading" || status === "success"} className="mt-1 shrink-0" />
