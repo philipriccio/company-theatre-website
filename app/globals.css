@@ -335,3 +335,40 @@ body {
 .stage-crop { object-position: var(--stage-x, 50%) 35%; }
 @media (min-width: 768px) { .stage-crop { object-position: center; } }
 :where(a,button,input):focus-visible { outline: 3px solid #5bb8e8; outline-offset: 3px; }
+
+/* Keep the full 4:5 campaign artwork and ticket actions together. */
+.jt-hero-row {
+  margin-inline: auto;
+  max-width: 1100px;
+  padding: clamp(16px, 3svh, 36px) 16px 0;
+}
+.jt-hero-art {
+  display: block;
+  margin-inline: auto;
+  width: min(100%, 340px, max(200px, 38svh));
+  height: auto;
+}
+@media (min-width: 768px) {
+  .jt-hero-row {
+    display: grid;
+    grid-template-columns: 46% 54%;
+    align-items: center;
+    padding: clamp(24px, 5svh, 60px) 3vw;
+  }
+  .jt-hero-art {
+    width: min(100%, 456px, max(260px, 48svh));
+  }
+}
+@media (max-width: 767px) and (max-height: 760px) {
+  .jt-hero-row { padding: 10px 8px 0; }
+  .jt-hero-art { width: min(100%, max(200px, 35svh)); }
+  .jt-hero-row > div:last-child { padding: 14px 8px; gap: 10px; }
+  .jt-hero-row > div:last-child > .mt-6 { margin-top: 10px; }
+  .jt-hero-row p.text-lg { font-size: 1rem; line-height: 1.35; }
+}
+@media (max-width: 359px) and (max-height: 600px) {
+  .jt-hero-row { padding-top: 4px; }
+  .jt-hero-row > div:last-child { padding-top: 6px; }
+  .jt-hero-row > div:last-child > .mt-6 { margin-top: 4px; }
+  .jt-hero-row a[data-ticket-placement] { padding-block: 12px; }
+}

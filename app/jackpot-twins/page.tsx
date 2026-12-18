@@ -95,14 +95,14 @@ export default function JackpotTwinsPage() {
           </div>
         </div>
 
-        <div className="bg-black lg:grid lg:grid-cols-[56%_44%] lg:items-center max-w-[1600px] mx-auto">
+        <div className="jt-hero-row bg-black">
           <Image
-            src="/images/jackpot-twins/title-card.png"
+            src="/images/jackpot-twins/hero-poster.jpg"
             alt="Jackpot Twins — A New Comedy by Philip Riccio"
-            width={1536}
-            height={1024}
-            sizes="(min-width:1024px) 56vw, 100vw"
-            className="w-full h-auto"
+            width={1080}
+            height={1350}
+            sizes="(min-width: 768px) 440px, (min-width: 450px) 340px, 80vw"
+            className="jt-hero-art"
             priority
           />
           <div className="px-5 py-8 md:px-10 text-center text-white">
