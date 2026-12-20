@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     canonical: "https://companytheatre.ca/support",
   },
   openGraph: {
+    images: ["https://companytheatre.ca/images/logo-color-large.png"],
     title: "Support The Company Theatre",
     description:
       "Help The Company Theatre keep creating fearless, radically live theatre.",

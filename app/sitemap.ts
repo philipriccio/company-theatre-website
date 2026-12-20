@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic production pages
   const productionPages: MetadataRoute.Sitemap = productions.map((production) => ({
     url: production.id === "jackpot-twins" ? `${baseUrl}/jackpot-twins` : `${baseUrl}/show/${production.id}`,
+    ...(production.id === 'jackpot-twins' ? {lastModified: '2026-12-20'} : {}),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }));

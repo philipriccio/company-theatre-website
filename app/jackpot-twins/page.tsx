@@ -66,7 +66,7 @@ const cast: CastMember[] = [
 export default function JackpotTwinsPage() {
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen bg-white">
-      <JackpotProductionData/>
+      <JackpotProductionData url="https://companytheatre.ca/jackpot-twins"/>
       <h1 className="sr-only">Jackpot Twins — March 9–28, 2027 at CAA Theatre, Toronto</h1>
       <Navigation />
 

@@ -46,6 +46,7 @@ export async function generateMetadata({ params }: ShowPageProps): Promise<Metad
       "Company Theatre",
     ].filter(Boolean),
     openGraph: {
+      url: `https://companytheatre.ca/show/${id}`,
       title: `${production.title} | The Company Theatre`,
       description: `${production.title} by ${production.playwright}. Featuring ${castNames}. ${production.venue}.`,
       type: "article",

@@ -81,7 +81,9 @@ export function ProductionSchema({ production }: ProductionSchemaProps) {
         addressCountry: 'CA',
       },
     },
+    mainEntityOfPage: `${baseUrl}/show/${productionSlug}`,
     producer: {
+      '@id': 'https://companytheatre.ca/#organization',
       '@type': 'TheaterGroup',
       name: 'The Company Theatre',
       url: baseUrl,
