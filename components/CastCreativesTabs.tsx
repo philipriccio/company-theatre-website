@@ -43,7 +43,7 @@ export default function CastCreativesTabs({ cast, crew }: CastCreativesTabsProps
 
       {/* Content */}
       <div className="p-6">
-        {activeTab === "cast" ? (
+        {activeTab === "cast" && (
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
             {cast.map((member, index) => (
               <div key={index}>
@@ -69,19 +69,18 @@ export default function CastCreativesTabs({ cast, crew }: CastCreativesTabsProps
               </div>
             ))}
           </div>
-        ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {crew.map((member, index) => (
-              <div key={index}>
-                {/* Creatives: names and roles only, no headshots */}
-                <div className="py-2">
-                  <h4 className="font-bold text-sm leading-tight">{member.name}</h4>
-                  <p className="text-xs text-gray-500 mt-1 uppercase tracking-wide">{member.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
         )}
+        <div className={activeTab === "creatives" ? "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" : "hidden"}>
+          {crew.map((member, index) => (
+            <div key={index}>
+              {/* Creatives: names and roles only, no headshots */}
+              <div className="py-2">
+                <h4 className="font-bold text-sm leading-tight">{member.name}</h4>
+                <p className="text-xs text-gray-500 mt-1 uppercase tracking-wide">{member.role}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

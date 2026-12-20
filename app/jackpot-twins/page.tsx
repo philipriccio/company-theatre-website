@@ -7,7 +7,7 @@ import { ArrowLeft, Calendar, MapPin, Clock, Star } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import CastCreativesTabs from "@/components/CastCreativesTabs";
-import { CastMember, CrewMember } from "@/lib/data";
+import { type CastMember, currentProduction } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Jackpot Twins — March 9–28, 2027",
@@ -61,13 +61,6 @@ const cast: CastMember[] = [
     actor: "Caroline Toal",
     headshot: "/images/jackpot-twins/headshots/caroline-toal.jpg",
   },
-];
-
-const crew: CrewMember[] = [
-  { role: "Written & Directed by", name: "Philip Riccio" },
-  { role: "Producer", name: "Janice Peters Gibson" },
-  { role: "Set Design", name: "Anahita Dehbonehie" },
-  { role: "Lighting Design", name: "Kevin Lamotte" },
 ];
 
 export default function JackpotTwinsPage() {
@@ -219,7 +212,7 @@ export default function JackpotTwinsPage() {
       <section className="pt-16 pb-8 md:pt-20 md:pb-12 bg-white">
         <div className="container-main">
           <h2 className="heading-lg mb-0">Cast & Creatives</h2>
-          <CastCreativesTabs cast={cast} crew={crew} />
+          <CastCreativesTabs cast={cast} crew={currentProduction.crew} />
         </div>
       </section>
 
