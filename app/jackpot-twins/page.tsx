@@ -71,7 +71,7 @@ export default function JackpotTwinsPage() {
       <Navigation />
 
       {/* Hero Banner */}
-      <div className="pt-20 bg-black">
+      <div id="current" className="pt-20 bg-[#ef388d] text-black">
         {/* Status Banner */}
         <div className="bg-accent">
           <div className="container-main px-6 py-3 flex items-center justify-between">
@@ -88,7 +88,7 @@ export default function JackpotTwinsPage() {
           </div>
         </div>
 
-        <div className="jt-hero-row bg-black">
+        <div className="jt-hero-row">
           <Image
             src="/images/jackpot-twins/hero-poster.jpg"
             alt="Jackpot Twins — A New Comedy by Philip Riccio"
@@ -98,8 +98,8 @@ export default function JackpotTwinsPage() {
             className="jt-hero-art"
             priority
           />
-          <div className="px-5 py-8 md:px-10 text-center text-white">
-            <p className="text-white/70 text-xs md:text-sm font-semibold uppercase tracking-wide text-balance">
+          <div className="px-5 py-8 md:px-10 text-center text-black">
+            <p className="text-black text-xs md:text-sm font-semibold uppercase tracking-wide text-balance">
               David and Hannah Mirvish and The Company Theatre Present
             </p>
             <p className="mt-6 text-lg md:text-2xl font-bold text-balance">
@@ -107,11 +107,11 @@ export default function JackpotTwinsPage() {
             </p>
             <div className="mt-6 flex flex-col items-center gap-2">
               <a href="https://www.mirvish.com/shows/jackpot-twins" data-ticket-placement="production_hero_tickets"
-                target="_blank" rel="noreferrer" className="bg-accent text-white font-bold text-sm uppercase tracking-wide px-4 py-4 inline-flex items-center justify-center gap-2 hover:underline">
+                target="_blank" rel="noreferrer" className="bg-[#b91f22] hover:bg-[#cc2224] text-white font-bold text-sm uppercase tracking-wide px-4 py-4 inline-flex items-center justify-center gap-2 hover:underline">
                 Buy Tickets at Mirvish.com <span aria-hidden="true">↗</span>
               </a>
               <a href="https://jackpottwins.ca" data-analytics-placement="production_hero"
-                target="_blank" rel="noreferrer" className="py-3 text-sm text-white underline underline-offset-4">
+                target="_blank" rel="noreferrer" className="py-3 text-sm text-black underline underline-offset-4">
                 Visit Official Production Website <span aria-hidden="true">↗</span>
               </a>
             </div>
